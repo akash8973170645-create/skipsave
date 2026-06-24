@@ -1,0 +1,337 @@
+/* ===== Design tokens ===== */
+:root {
+  --bg-cover: #1B3A2F;        /* passbook cover green */
+  --bg-cover-deep: #142B22;   /* darker shade for depth */
+  --paper: #F4ECD8;           /* aged ledger paper */
+  --paper-line: #E1D4B3;      /* ruled line on paper */
+  --ink: #20281F;             /* dark ink text on paper */
+  --gold: #D9A441;            /* turmeric / stamp gold */
+  --gold-deep: #B5822F;
+  --stamp-red: #C0533E;       /* ink-stamp red for CTA */
+  --stamp-red-deep: #9C4030;
+  --success: #4C7A52;
+  --cream-text: #F4ECD8;
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-ledger: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-cover);
+  background-image: radial-gradient(circle at 15% 10%, var(--bg-cover-deep) 0%, var(--bg-cover) 55%);
+  color: var(--cream-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  text-align: center;
+  padding: 28px 16px 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg-cover-deep);
+  font-family: var(--font-ledger);
+  font-weight: 700;
+}
+.brand-name { color: var(--cream-text); }
+.brand-tag {
+  margin: 4px 0 0;
+  color: var(--gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* ===== App shell ===== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 24px auto 60px;
+  padding: 0 20px;
+  align-items: start;
+}
+
+/* ===== Temptations panel ===== */
+.temptations h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 8px 0 4px;
+}
+.section-sub {
+  color: #C9D8CC;
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.food-card {
+  background: #21402F;
+  border: 1px solid #2C4D3A;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.food-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+
+.food-emoji { font-size: 1.8rem; }
+.food-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.food-price {
+  font-family: var(--font-ledger);
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.skip-btn {
+  margin-top: auto;
+  background: var(--stamp-red);
+  color: var(--cream-text);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.skip-btn:hover { background: var(--stamp-red-deep); }
+.skip-btn:active { transform: scale(0.97); }
+.skip-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ===== Passbook ===== */
+.passbook { position: sticky; top: 20px; }
+
+.passbook-page {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.passbook-page::before {
+  /* perforated stitched edge */
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: repeating-linear-gradient(
+    to bottom, var(--gold) 0 6px, transparent 6px 14px
+  );
+}
+
+.passbook-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.passbook-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.passbook-holder {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.streak-row { margin-bottom: 16px; }
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF6E2;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-ledger);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.streak-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.total-block {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.total-label { font-size: 0.8rem; opacity: 0.7; }
+.total-amount {
+  font-family: var(--font-ledger);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.goal-block { margin-bottom: 18px; }
+.goal-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.goal-track {
+  position: relative;
+  height: 14px;
+  background: var(--paper-line);
+  border-radius: 999px;
+  overflow: visible;
+}
+.goal-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.goal-coin {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg-cover-deep);
+  font-family: var(--font-ledger);
+  font-weight: 700;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  transition: left 0.4s ease;
+}
+
+.ledger-divider {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  border-top: 1px dashed var(--paper-line);
+  padding-top: 12px;
+  margin-bottom: 8px;
+}
+
+.ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.ledger-empty {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  padding: 10px 0;
+}
+.ledger-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--paper-line);
+  font-size: 0.88rem;
+  animation: stamp-in 0.35s ease;
+}
+.ledger-entry .entry-item { font-weight: 600; }
+.ledger-entry .entry-date { font-size: 0.72rem; opacity: 0.6; display: block; }
+.ledger-entry .entry-amount {
+  font-family: var(--font-ledger);
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* stamp animation for the signature interaction */
+@keyframes stamp-in {
+  0%   { transform: scale(1.4) rotate(-8deg); opacity: 0; }
+  60%  { transform: scale(0.95) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--gold);
+  color: var(--bg-cover-deep);
+  font-weight: 700;
+  font-family: var(--font-body);
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .passbook { position: static; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .food-grid { grid-template-columns: 1fr; }
+  .total-amount { font-size: 1.8rem; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ledger-entry { animation: none; }
+  .food-card { transition: none; }
+}

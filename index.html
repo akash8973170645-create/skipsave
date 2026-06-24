@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkipSave — Skip the order, keep the money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">₹</span>
+    <span class="brand-name">SkipSave</span>
+  </div>
+  <p class="brand-tag">Skip the order. Keep the money.</p>
+</header>
+
+<main class="app-shell">
+
+  <!-- LEFT: Temptations -->
+  <section class="temptations" aria-label="Today's temptations">
+    <h1>Today's temptations</h1>
+    <p class="section-sub">Tap skip instead of ordering — the price gets stamped straight into your passbook.</p>
+
+    <div class="food-grid" id="foodGrid">
+      <!-- cards injected by script.js -->
+    </div>
+  </section>
+
+  <!-- RIGHT: Passbook -->
+  <aside class="passbook" aria-label="Savings passbook">
+    <div class="passbook-page">
+      <div class="passbook-header">
+        <span class="passbook-title">Savings Passbook</span>
+        <span class="passbook-holder">Acc. holder: You</span>
+      </div>
+
+      <div class="streak-row">
+        <div class="streak-pill">
+          <span class="flame">🔥</span>
+          <span id="streakCount">0</span>
+          <span class="streak-label">day streak</span>
+        </div>
+      </div>
+
+      <div class="total-block">
+        <span class="total-label">Total saved</span>
+        <span class="total-amount" id="totalAmount">₹0</span>
+      </div>
+
+      <div class="goal-block">
+        <div class="goal-labels">
+          <span>Goal progress</span>
+          <span id="goalText">₹0 / ₹5000</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" id="goalFill" style="width:0%"></div>
+          <div class="goal-coin" id="goalCoin">₹</div>
+        </div>
+      </div>
+
+      <div class="ledger-divider">
+        <span>Recent entries</span>
+      </div>
+
+      <ul class="ledger-list" id="ledgerList">
+        <li class="ledger-empty" id="ledgerEmpty">No entries yet — skip your first craving above.</li>
+      </ul>
+    </div>
+  </aside>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
